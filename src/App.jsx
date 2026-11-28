@@ -84,9 +84,6 @@ async function uploadInitialProducts() {
 }
 
 function App() {
-  if (window.location.pathname === "/admin") {
-    return <Admin />;
-  }
   const [lastOrderId, setLastOrderId] = useState(() => {
     return localStorage.getItem("bookCafeLastOrderId");
   });
@@ -260,6 +257,9 @@ function App() {
 
     return () => unsubscribe();
   }, []);
+  if (window.location.pathname === "/admin") {
+    return <Admin />;
+  }
   return (
     <div className="app">
       <header className="navbar">
